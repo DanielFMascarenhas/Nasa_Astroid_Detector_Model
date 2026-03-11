@@ -14,6 +14,7 @@ df = pd.read_csv("nasa.csv")
 # print(df.head())
 # print(df.describe())
 
+# Data preprocessing. Dropping irrelavnt columns
 df.drop(columns=['Neo Reference ID','Est Dia in M(min)','Est Dia in M(max)','Est Dia in Miles(min)','Est Dia in Miles(max)','Est Dia in Feet(min)','Est Dia in Feet(max)','Relative Velocity km per hr','Miss Dist.(lunar)','Miss Dist.(kilometers)','Miss Dist.(miles)','Orbiting Body','Equinox','Close Approach Date','Orbit Determination Date'], inplace=True)
 # print(df.head())
 # print(df.describe())
@@ -23,17 +24,16 @@ df.drop(df[df['Est Dia in KM(min)'] > 10].index, inplace=True)
 # print(df.head())
 # print(df.describe())
 
-
-
-
+# Preparing X & Y vetors
 df_Y = df['Hazardous'].astype(int)
 print(df_Y.head())
 
 df_X = df.drop(columns=['Hazardous'])
 
+# Splitting the data
 X_train, X_test, Y_train, Y_test = train_test_split(df_X,df_Y,test_size=0.2,random_state=42)
 
-
+# Took this below approach for finding best suitable model
 # print("5 best values of RandomForestClassifier: ",cross_val_score(RandomForestClassifier(),X_train,Y_train))
 # print("5 best values of GaussianNB: ",cross_val_score(GaussianNB(),X_train,Y_train))
 # print("5 best values of SVM: ",cross_val_score(SVC(),X_train,Y_train))
@@ -41,12 +41,7 @@ X_train, X_test, Y_train, Y_test = train_test_split(df_X,df_Y,test_size=0.2,rand
 
 #With output above, RandonForestClassifier is the best fit model
 
-model = RandomForestClassifier(n_estimators=200,criterion='entropy',random_state=42)
-model.fit(X_train,Y_train)
-# y_pred = model.predict(X_test)
-# model.fit(X_train,Y_train)
-print("Final score: ",model.score(X_test,Y_test))
-
+# Below Technique was used to further fine tune model. 
 # model_params =  {
 #     'random_forest': {
 #         'model': RandomForestClassifier(),
@@ -74,15 +69,9 @@ print("Final score: ",model.score(X_test,Y_test))
 #
 # print(df)
 
-
-# Pre-processing of data
-# Check for outliers if any?
-# Define x, Y. Split it.
-# Tentatively decide which models to choose - Random Forest, Gaussian Naive Bayes, SVM. KNN
-# Use K fold model evaluation technique
-# Accordingly use GridSearchCV for further fine-tuning
-# Perform PCA for features reduction. & repeat above process again to get better accuracy.
-
-
+# Finally, model with optimum params were selected. 
+model = RandomForestClassifier(n_estimators=200,criterion='entropy',random_state=42)
+model.fit(X_train,Y_train)
+print("Final score: ",model.score(X_test,Y_test))
 
 
