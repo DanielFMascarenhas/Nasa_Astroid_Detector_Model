@@ -1,6 +1,6 @@
 # Nasa_Astroid_Detector_Model
 
-Created a model using ML techique to detect astroid if its hazardous or non-hazardous 
+Created a model using ML techique to detect astroid if its hazardous or non-hazardous. Model Accuracy is 99.786  
 
 Data Used is from : https://www.kaggle.com/datasets/shrutimehta/nasa-asteroids-classification/data
 
